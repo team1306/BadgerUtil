@@ -5,7 +5,11 @@ import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
-import static edu.wpi.first.units.Units.Amps;
+import edu.wpi.first.units.AngularAccelerationUnit;
+import edu.wpi.first.units.measure.AngularAcceleration;
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
+import edu.wpi.first.units.measure.Velocity;
 
 public class MotorConfigUtils {
     /** Creates a Slot0Configs object with the desired PID and feedforward gains for a motor.
@@ -38,10 +42,7 @@ public class MotorConfigUtils {
      * @return A MotorOutputConfigs object which can be applied to the motor configurator.
      */
     public static MotorOutputConfigs createMotorOutputConfig(InvertedValue inverted, NeutralModeValue idleMode) {
-        MotorOutputConfigs config = new MotorOutputConfigs();
-        config.Inverted = inverted;
-        config.NeutralMode = idleMode;
-        return config;
+        return new MotorOutputConfigs().withInverted(inverted).withNeutralMode(idleMode);
     }
 
     /**
@@ -50,11 +51,9 @@ public class MotorConfigUtils {
      * @param supplyCurrentLimit the maximum current (amps) that can be drawn from the battery
      * @return A CurrentLimitsConfigs object which can be applied to the motor configurator.
      */
-    public static CurrentLimitsConfigs createCurrentLimitsConfig(Amps statorCurrentLimit, double supplyCurrentLimit) {
-        CurrentLimitsConfigs config = new CurrentLimitsConfigs();
-        config.StatorCurrentLimit = statorCurrentLimit;
-        config.SupplyCurrentLimit = supplyCurrentLimit;
-        return config;
+    public static CurrentLimitsConfigs createCurrentLimitsConfig(Current statorCurrentLimit, Current supplyCurrentLimit) {
+        return new CurrentLimitsConfigs().withStatorCurrentLimitEnable(true).withSupplyCurrentLimitEnable(true)
+            .withStatorCurrentLimit(statorCurrentLimit).withSupplyCurrentLimit(supplyCurrentLimit);
     }
 
     /**
@@ -64,10 +63,8 @@ public class MotorConfigUtils {
      * @param maxJerk The maximum Jerk of the system (units/s^3)
      * @return A MotionMagicConfigs object which can be applied to the motor configurator.
      */
-    public static MotionMagicConfigs createMotionMagicConfig(double maxVelocity, double maxAcceleration, double maxJerk) {
-        MotionMagicConfigs config = createMotionMagicConfig(maxVelocity, maxAcceleration);
-        config.MotionMagicJerk = maxJerk;
-        return config;
+    public static MotionMagicConfigs createMotionMagicConfig(AngularVelocity maxVelocity, AngularAcceleration maxAcceleration, Velocity<AngularAccelerationUnit> maxJerk) {
+        return createMotionMagicConfig(maxVelocity, maxAcceleration).withMotionMagicJerk(maxJerk);
     }
 
     /**
@@ -76,10 +73,7 @@ public class MotorConfigUtils {
      * @param maxAcceleration The maximum Acceleration of the system (units/s/s)
      * @return A MotionMagicConfigs object which can be applied to the motor configurator.
      */
-    public static MotionMagicConfigs createMotionMagicConfig(double maxVelocity, double maxAcceleration) {
-        MotionMagicConfigs config = new MotionMagicConfigs();
-        config.MotionMagicCruiseVelocity = maxVelocity;
-        config.MotionMagicAcceleration = maxAcceleration;
-        return config;
+    public static MotionMagicConfigs createMotionMagicConfig(AngularVelocity maxVelocity, AngularAcceleration maxAcceleration) {
+        return new MotionMagicConfigs().withMotionMagicCruiseVelocity(maxVelocity).withMotionMagicAcceleration(maxAcceleration);
     }
 }
