@@ -1,6 +1,9 @@
 package frc.badgerutils.triggers;
 
+import java.util.Optional;
+
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.event.EventLoop;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -13,7 +16,7 @@ public final class AllianceTriggers {
      * @return true if on the red alliance, false if on the blue alliance or the alliance is not present
      */
     public static boolean isRedAlliance() {
-        var alliance = DriverStation.getAlliance();
+        Optional<Alliance> alliance = DriverStation.getAlliance();
         return alliance.isEmpty() || (alliance.get() == DriverStation.Alliance.Red);
     }
 

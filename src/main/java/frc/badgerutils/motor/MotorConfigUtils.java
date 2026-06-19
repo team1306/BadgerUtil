@@ -1,6 +1,8 @@
 package frc.badgerutils.motor;
 
 import com.ctre.phoenix6.configs.*;
+import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -14,25 +16,25 @@ import edu.wpi.first.units.measure.Velocity;
 public class MotorConfigUtils {
     /** Creates a Slot0Configs object with the desired PID and feedforward gains for a motor.
      * @param kP the PID's proportional gain
-     * @param kI the PID's integral gain
      * @param kD the PID's derivative gain
      * @param kS the feedforward's static gain
      * @param kV the feedforward's velocity gain
      * @param kG the feedforward's gravity gain
-     * @param kA the feedforward's acceleration gain
      * @return A Slot0Configs object which can be applied to the motor configurator.
      */
-    public static Slot0Configs createSlot0Config(double kP, double kI, double kD, double kS, double kV, double kG, double kA, GravityTypeValue gravityType) {
-        Slot0Configs config = new Slot0Configs();
-        config.kP = kP;
-        config.kI = kI;
-        config.kD = kD;
-        config.kS = kS;
-        config.kV = kV;
-        config.kG = kG;
-        config.kA = kA;
-        config.GravityType = gravityType;
-        return config;
+    public static Slot0Configs createSlot0Config(double kP, double kD, double kS, double kV, double kG, GravityTypeValue gravityType) {
+        return new Slot0Configs().withKP(kP).withKD(kD).withKS(kS).withKV(kV).withKG(kG).withGravityType(gravityType);
+    }
+
+    /**
+     * Creates a feedback config for a remote CANCoder
+     * @param canCoder the remote CANCoder
+     * @param motorToSensorRatio number of motor turns to turn the CANCoder once
+     * @param sensorToMechanismRatio number of CANCoder turns to turn the mechanism once
+     * @return A FeedBackConfigs object which can be applied to the motor configurator.
+     */
+    public static FeedbackConfigs createCanCoderFeedbackConfig(CANcoder canCoder, double motorToSensorRatio, double sensorToMechanismRatio) {
+        return new FeedbackConfigs().withFeedbackRemoteSensorID(canCoder.getDeviceID()).withFeedbackSensorSource(FeedbackSensorSourceValue.RemoteCANcoder).withRotorToSensorRatio(motorToSensorRatio).withSensorToMechanismRatio(sensorToMechanismRatio);
     }
 
     /**
