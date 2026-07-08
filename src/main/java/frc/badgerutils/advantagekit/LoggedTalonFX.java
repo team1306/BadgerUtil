@@ -10,15 +10,15 @@ import edu.wpi.first.util.struct.StructSerializable;
 
 /** A record that contains all of the fields that should be logged from a TalonFX motor */
 public class LoggedTalonFX implements StructSerializable {
-  private int id;
-  private boolean isMotorConnected;
-  private AngularVelocity velocity;
-  private Angle position;
-  private AngularAcceleration acceleration;
-  private Temperature temp;
-  private Current supplyCurrent;
-  private Current statorCurrent;
-  private Voltage voltage;
+  private final int id;
+  private final boolean isMotorConnected;
+  private final AngularVelocity velocity;
+  private final Angle position;
+  private final AngularAcceleration acceleration;
+  private final Temperature temp;
+  private final Current supplyCurrent;
+  private final Current statorCurrent;
+  private final Voltage voltage;
 
   public LoggedTalonFX(
       int id,
