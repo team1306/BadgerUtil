@@ -2,18 +2,19 @@ package frc.badgerutils;
 
 import static edu.wpi.first.units.Units.Meters;
 
-import java.util.Arrays;
-
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.units.measure.Distance;
+import java.util.Arrays;
 
 public class LocationUtils {
   /**
    * Returns the angle between two points
+   *
    * @param startPosition the first point
    * @param endPosition the second point
-   * @return A Rotation2d containing the angle from the first point to the second point in relation to the positive X axis.
+   * @return A Rotation2d containing the angle from the first point to the second point in relation
+   *     to the positive X axis.
    */
   public static Rotation2d getDirectionToLocation(
       Translation2d startPosition, Translation2d endPosition) {
@@ -23,16 +24,19 @@ public class LocationUtils {
 
   /**
    * Gets the closest location from a provided list
+   *
    * @param startLocation the location to compare the others with
    * @param locations an array of locations to pick the nearest from
    * @return a translation2d representing the nearest location to the start location
    */
-  public static Translation2d getClosestLocation(Translation2d startLocation, Translation2d... locations) {
+  public static Translation2d getClosestLocation(
+      Translation2d startLocation, Translation2d... locations) {
     return startLocation.nearest(Arrays.asList(locations));
   }
 
   /**
    * Returns the distance between two translation2ds
+   *
    * @param position1 the first point
    * @param position2 the second point
    * @return A distance containing the distance between the two points
