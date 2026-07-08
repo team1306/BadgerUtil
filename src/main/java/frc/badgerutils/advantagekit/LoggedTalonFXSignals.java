@@ -4,7 +4,6 @@ import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.hardware.TalonFX;
-
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
@@ -36,8 +35,9 @@ public class LoggedTalonFXSignals {
   }
 
   public boolean refreshAndCheckConnection() {
-    StatusCode status = BaseStatusSignal.refreshAll(
-        velocity, position, acceleration, temperature, supplyCurrent, statorCurrent, voltage);
+    StatusCode status =
+        BaseStatusSignal.refreshAll(
+            velocity, position, acceleration, temperature, supplyCurrent, statorCurrent, voltage);
 
     return status.isOK();
   }

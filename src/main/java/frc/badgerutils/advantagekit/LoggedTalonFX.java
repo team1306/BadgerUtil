@@ -1,5 +1,12 @@
 package frc.badgerutils.advantagekit;
 
+import static edu.wpi.first.units.Units.Amps;
+import static edu.wpi.first.units.Units.Celsius;
+import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.RotationsPerSecond;
+import static edu.wpi.first.units.Units.RotationsPerSecondPerSecond;
+import static edu.wpi.first.units.Units.Volts;
+
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularAcceleration;
 import edu.wpi.first.units.measure.AngularVelocity;
@@ -9,16 +16,17 @@ import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.util.struct.StructSerializable;
 
 /** A record that contains all of the fields that should be logged from a TalonFX motor */
-public class LoggedTalonFX implements StructSerializable {
-  private final int id;
-  private final boolean isMotorConnected;
-  private final AngularVelocity velocity;
-  private final Angle position;
-  private final AngularAcceleration acceleration;
-  private final Temperature temp;
-  private final Current supplyCurrent;
-  private final Current statorCurrent;
-  private final Voltage voltage;
+public record LoggedTalonFX(
+    int id,
+    boolean isMotorConnected,
+    double velocityRps,
+    double positionRotations,
+    double accelerationRps2,
+    double tempCelsius,
+    double supplyCurrentAmps,
+    double statorCurrentAmps,
+    double voltageVolts
+) implements StructSerializable {
 
   public LoggedTalonFX(
       int id,
@@ -30,51 +38,49 @@ public class LoggedTalonFX implements StructSerializable {
       Current supplyCurrent,
       Current statorCurrent,
       Voltage voltage) {
-    this.id = id;
-    this.isMotorConnected = isMotorConnected;
-    this.velocity = velocity;
-    this.position = position;
-    this.acceleration = acceleration;
-    this.temp = temp;
-    this.supplyCurrent = supplyCurrent;
-    this.statorCurrent = statorCurrent;
-    this.voltage = voltage;
+    this(
+        id,
+        isMotorConnected,
+        velocity.in(RotationsPerSecond),
+        position.in(Rotations),
+        acceleration.in(RotationsPerSecondPerSecond),
+        temp.in(Celsius),
+        supplyCurrent.in(Amps),
+        statorCurrent.in(Amps),
+        voltage.in(Volts)
+    );
   }
 
   public int getId() {
     return id;
   }
 
-  public boolean isMotorConnected() {
-    return isMotorConnected;
-  }
-
   public AngularVelocity getVelocity() {
-    return velocity;
+    return RotationsPerSecond.of(velocityRps);
   }
 
   public Angle getPosition() {
-    return position;
+    return Rotations.of(positionRotations);
   }
 
   public AngularAcceleration getAcceleration() {
-    return acceleration;
+    return RotationsPerSecondPerSecond.of(accelerationRps2);
   }
 
   public Temperature getTemp() {
-    return temp;
+    return Celsius.of(tempCelsius);
   }
 
   public Current getSupplyCurrent() {
-    return supplyCurrent;
+    return Amps.of(supplyCurrentAmps);
   }
 
   public Current getStatorCurrent() {
-    return statorCurrent;
+    return Amps.of(statorCurrentAmps);
   }
 
   public Voltage getVoltage() {
-    return voltage;
+    return Volts.of(voltageVolts);
   }
 
   public static final LoggedTalonFXStruct struct = new LoggedTalonFXStruct();
