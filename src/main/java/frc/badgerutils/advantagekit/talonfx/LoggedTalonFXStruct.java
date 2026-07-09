@@ -1,11 +1,9 @@
-package frc.badgerutils.advantagekit;
+package frc.badgerutils.advantagekit.talonfx;
 
 import edu.wpi.first.util.struct.Struct;
 import java.nio.ByteBuffer;
 
-/**
- * A struct that can serialize and deserialize a LoggedTalonFX object.
- */
+/** A struct that can serialize and deserialize a LoggedTalonFX object. */
 public class LoggedTalonFXStruct implements Struct<LoggedTalonFX> {
   @Override
   public Class<LoggedTalonFX> getTypeClass() {

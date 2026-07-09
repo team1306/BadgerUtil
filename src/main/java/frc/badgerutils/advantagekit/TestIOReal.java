@@ -1,6 +1,7 @@
 package frc.badgerutils.advantagekit;
 
 import com.ctre.phoenix6.hardware.TalonFX;
+import frc.badgerutils.advantagekit.talonfx.TalonFXSignals;
 
 public class TestIOReal implements TestIO {
   private TalonFX leftMotor;

@@ -1,5 +1,6 @@
 package frc.badgerutils.advantagekit;
 
+import frc.badgerutils.advantagekit.talonfx.LoggedTalonFX;
 import org.littletonrobotics.junction.AutoLog;
 
 public interface TestIO {
