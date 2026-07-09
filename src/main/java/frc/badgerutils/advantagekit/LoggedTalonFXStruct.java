@@ -1,12 +1,5 @@
 package frc.badgerutils.advantagekit;
 
-import static edu.wpi.first.units.Units.Amps;
-import static edu.wpi.first.units.Units.Celsius;
-import static edu.wpi.first.units.Units.Rotations;
-import static edu.wpi.first.units.Units.RotationsPerSecond;
-import static edu.wpi.first.units.Units.RotationsPerSecondPerSecond;
-import static edu.wpi.first.units.Units.Volts;
-
 import edu.wpi.first.util.struct.Struct;
 import java.nio.ByteBuffer;
 
@@ -47,25 +40,25 @@ public class LoggedTalonFXStruct implements Struct<LoggedTalonFX> {
     return new LoggedTalonFX(
         id,
         isMotorConnected,
-        RotationsPerSecond.of(velocity),
-        Rotations.of(position),
-        RotationsPerSecondPerSecond.of(acceleration),
-        Celsius.of(temp),
-        Amps.of(supplyCurrent),
-        Amps.of(statorCurrent),
-        Volts.of(voltage));
+        velocity,
+        position,
+        acceleration,
+        temp,
+        supplyCurrent,
+        statorCurrent,
+        voltage);
   }
 
   @Override
   public void pack(ByteBuffer bb, LoggedTalonFX value) {
     bb.putInt(value.getId());
     bb.put((byte) (value.isMotorConnected() ? 1 : 0));
-    bb.putDouble(value.getVelocity().in(RotationsPerSecond));
-    bb.putDouble(value.getPosition().in(Rotations));
-    bb.putDouble(value.getAcceleration().in(RotationsPerSecondPerSecond));
-    bb.putDouble(value.getTemp().in(Celsius));
-    bb.putDouble(value.getSupplyCurrent().in(Amps));
-    bb.putDouble(value.getStatorCurrent().in(Amps));
-    bb.putDouble(value.getVoltage().in(Volts));
+    bb.putDouble(value.velocityRps());
+    bb.putDouble(value.positionRotations());
+    bb.putDouble(value.accelerationRps2());
+    bb.putDouble(value.tempCelsius());
+    bb.putDouble(value.supplyCurrentAmps());
+    bb.putDouble(value.statorCurrentAmps());
+    bb.putDouble(value.voltageVolts());
   }
 }
