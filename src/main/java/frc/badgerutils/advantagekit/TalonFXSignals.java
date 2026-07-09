@@ -11,7 +11,10 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Temperature;
 import edu.wpi.first.units.measure.Voltage;
 
-public class LoggedTalonFXSignals {
+/**
+ * A class that stores all of the desired signals from a TalonFX motor. This class is used to create a LoggedTalonFX object, which can be serialized and logged.
+ */
+public class TalonFXSignals {
   private final TalonFX motor;
 
   private final StatusSignal<AngularVelocity> velocity;
@@ -22,7 +25,11 @@ public class LoggedTalonFXSignals {
   private final StatusSignal<Current> statorCurrent;
   private final StatusSignal<Voltage> voltage;
 
-  public LoggedTalonFXSignals(TalonFX motor) {
+  /**
+   * Creates a new LoggedTalonFXSignals object that will store all of the desired signals from the given TalonFX motor.
+   * @param motor the TalonFX motor from which to read signals
+   */
+  public TalonFXSignals(TalonFX motor) {
     this.motor = motor;
 
     velocity = motor.getVelocity();
@@ -34,6 +41,10 @@ public class LoggedTalonFXSignals {
     voltage = motor.getMotorVoltage();
   }
 
+  /**
+   * Refreshes all of the signals from the motor and checks if the motor is connected.
+   * @return true if the motor is connected, false otherwise
+   */
   public boolean refreshAndCheckConnection() {
     StatusCode status =
         BaseStatusSignal.refreshAll(
@@ -42,6 +53,10 @@ public class LoggedTalonFXSignals {
     return status.isOK();
   }
 
+  /**
+   * Creates a new LoggedTalonFX object that contains all of the current values of the signals from the motor.
+   * @return the created LoggedTalonFX object
+   */
   public LoggedTalonFX createLoggedTalonFX() {
     boolean isConnected = refreshAndCheckConnection();
 

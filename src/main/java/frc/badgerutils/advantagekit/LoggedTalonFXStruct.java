@@ -3,8 +3,10 @@ package frc.badgerutils.advantagekit;
 import edu.wpi.first.util.struct.Struct;
 import java.nio.ByteBuffer;
 
+/**
+ * A struct that can serialize and deserialize a LoggedTalonFX object.
+ */
 public class LoggedTalonFXStruct implements Struct<LoggedTalonFX> {
-
   @Override
   public Class<LoggedTalonFX> getTypeClass() {
     return LoggedTalonFX.class;
@@ -51,14 +53,14 @@ public class LoggedTalonFXStruct implements Struct<LoggedTalonFX> {
 
   @Override
   public void pack(ByteBuffer bb, LoggedTalonFX value) {
-    bb.putInt(value.getId());
+    bb.putInt(value.id());
     bb.put((byte) (value.isMotorConnected() ? 1 : 0));
-    bb.putDouble(value.velocityRps());
-    bb.putDouble(value.positionRotations());
-    bb.putDouble(value.accelerationRps2());
-    bb.putDouble(value.tempCelsius());
-    bb.putDouble(value.supplyCurrentAmps());
-    bb.putDouble(value.statorCurrentAmps());
-    bb.putDouble(value.voltageVolts());
+    bb.putDouble(value.velocity());
+    bb.putDouble(value.position());
+    bb.putDouble(value.acceleration());
+    bb.putDouble(value.temp());
+    bb.putDouble(value.supplyCurrent());
+    bb.putDouble(value.statorCurrent());
+    bb.putDouble(value.voltage());
   }
 }

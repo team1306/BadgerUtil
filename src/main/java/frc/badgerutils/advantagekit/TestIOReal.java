@@ -6,15 +6,15 @@ public class TestIOReal implements TestIO {
   private TalonFX leftMotor;
   private TalonFX rightMotor;
 
-  private LoggedTalonFXSignals leftMotorSignals;
-  private LoggedTalonFXSignals rightMotorSignals;
+  private TalonFXSignals leftMotorSignals;
+  private TalonFXSignals rightMotorSignals;
 
   public TestIOReal() {
     this.leftMotor = new TalonFX(0);
     this.rightMotor = new TalonFX(1);
 
-    this.leftMotorSignals = new LoggedTalonFXSignals(leftMotor);
-    this.rightMotorSignals = new LoggedTalonFXSignals(rightMotor);
+    this.leftMotorSignals = new TalonFXSignals(leftMotor);
+    this.rightMotorSignals = new TalonFXSignals(rightMotor);
   }
 
   @Override
